@@ -41,7 +41,7 @@ def get_post(id:int) -> list[PostResponse]:
 
     return posts.get(id)
 
-@app.post("/posts", status_code=201)
+@app.post("/posts", status_code=201, response_model=PostResponse)
 def create_posts(post: PostCreate) -> PostResponse:
     new_post = {"title": post.title, "content": post.content,"author": post.author, "likes": post.likes, "is_funny": post.is_funny}
     posts[max(posts.keys()) + 1] = new_post
