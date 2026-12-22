@@ -1,10 +1,18 @@
+from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query
 
-from .schema import PostCreate, PostResponse
+from .db import Post, create_db_and_tables, get_session
+from .schemas import PostCreate, PostResponse
 
-app = FastAPI()
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    await create_db_and_tables()
+    yield
+
+app = FastAPI(lifespan=lifespan)
 
 @app.get("/")
 def hello_world():
